@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+    <!-- Before the first paint: light or dark -->
+    <script>
+        (function (r) {
+            var t = null;
+            try { t = localStorage.getItem('theme'); } catch (e) { }
+            r.dataset.theme = t === 'dark' || t === 'light' ? t : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+            r.classList.add('js');
+        })(document.documentElement);
+    </script>
+
+    <title>Page not found · Syed Raihan Ali</title>
+    <meta name="robots" content="noindex">
+    <meta name="theme-color" content="#ffffff">
+    <link rel="icon" href="/favicon.ico" sizes="32x32">
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+    <link rel="preload" href="/assets/fonts/GoogleSansFlex.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="modulepreload" href="/js/theme.js">
+    <link rel="modulepreload" href="/js/util.js">
+</head>
+
+<body>
+    <svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
+        <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2M12 19.2v2M2.8 12h2M19.2 12h2M5.5 5.5l1.4 1.4M17.1 17.1l1.4 1.4M5.5 18.5l1.4-1.4M17.1 6.9l1.4-1.4"/></symbol>
+        <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.2 14.4A8.6 8.6 0 0 1 9.6 3.8a8.6 8.6 0 1 0 10.6 10.6Z"/></symbol>
+    </svg>
+
+    <header class="top is-past">
+        <a class="top__me" href="/" aria-label="Syed Raihan Ali, start page">
+            <img src="/assets/img/raihan-small.webp" width="96" height="96" alt="">
+            <span class="top__name">Syed Raihan Ali</span>
+        </a>
+        <nav class="top__nav" aria-label="Main">
+            <a href="/#apps">Apps</a>
+            <a href="/#projects">Projects</a>
+            <a href="/#experience">Experience</a>
+            <a href="/#about">About</a>
+            <a href="/#contact">Contact</a>
+        </nav>
+        <button class="top__theme" type="button" data-theme-switch aria-label="Switch to dark"><svg class="i" aria-hidden="true"><use href="#i-sun"/></svg><svg class="i" aria-hidden="true"><use href="#i-moon"/></svg></button>
+    </header>
+
+    <main id="main">
+        <div class="show">
+            <section class="hero" aria-labelledby="lost">
+                <h1 id="lost">Page not found</h1>
+                <p class="lead">There is nothing at <b data-path>this address</b>. The link may be old, or the address has a typo.</p>
+                <p class="hero__go">
+                    <a class="btn btn--solid" href="/">Go to the start page</a>
+                    <a class="btn" href="/#apps">See the apps</a>
+                </p>
+            </section>
+
+            <!-- What Flutter shows when an app asks for a route that doesn't exist -->
+            <div class="stage" aria-hidden="true">
+                <div class="device">
+                    <div class="screen">
+                        <div class="crash">
+                            <p>Could not find a generator for route RouteSettings("<span data-path>/</span>", null) in the _WidgetsAppState.</p>
+                            <p>Make sure your root app widget has provided a way to generate this route.</p>
+                            <p>See also: https://syedraihanali.me/</p>
+                        </div>
+                        <span class="island"></span>
+                    </div>
+                </div>
+                <p class="crash__note">What a wrong route looks like in Flutter</p>
+            </div>
+        </div>
+    </main>
+
+    <script type="module">
+        import { $$ } from '/js/util.js';
+        import { setupTheme } from '/js/theme.js';
+
+        setupTheme();
+        let path = location.pathname;
+        try { path = decodeURI(path); } catch { /* keep it as it is */ }
+        for (const el of $$('[data-path]')) el.textContent = path.length > 90 ? `${path.slice(0, 88)}…` : path;
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,7 @@
+# Robots.txt for syedraihanali.me
+# Portfolio of Syed Raihan Ali
+
+User-agent: *
+Allow: /
+
+Sitemap: https://syedraihanali.me/sitemap.xml
